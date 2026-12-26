@@ -1,6 +1,4 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-
     // MOBILE NAVIGATION
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
@@ -8,17 +6,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (menuToggle && navLinks) {
         menuToggle.addEventListener("click", () => {
             const isOpen = navLinks.classList.toggle("open");
+
             menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
+            );
         });
 
-        navLinks.querySelectorAll("a").forEach(link => {
+        navLinks.querySelectorAll("a").forEach((link) => {
             link.addEventListener("click", () => {
                 navLinks.classList.remove("open");
                 menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
             });
         });
 
-        document.addEventListener("click", event => {
+        document.addEventListener("click", (event) => {
             if (
                 !navLinks.contains(event.target) &&
                 !menuToggle.contains(event.target)
@@ -36,18 +40,21 @@ document.addEventListener("DOMContentLoaded", () => {
         currentYear.textContent = new Date().getFullYear();
     }
 
-    // REDUCED MOTION
+    // SCROLL REVEAL
+    const revealElements = document.querySelectorAll(".reveal");
+
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // SCROLL REVEAL
-    const revealElements = document.querySelectorAll(".reveal");
-
-    if ("IntersectionObserver" in window && !reducedMotion) {
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach((element) => {
+            element.classList.add("visible");
+        });
+    } else {
         const revealObserver = new IntersectionObserver(
             (entries, observer) => {
-                entries.forEach(entry => {
+                entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add("visible");
                         observer.unobserve(entry.target);
@@ -60,56 +67,45 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         );
 
-        revealElements.forEach(element => {
+        revealElements.forEach((element) => {
             revealObserver.observe(element);
-        });
-    } else {
-        revealElements.forEach(element => {
-            element.classList.add("visible");
         });
     }
 
-    // ANIMATED STATISTICS
-    const statNumbers = document.querySelectorAll("[data-count]");
+    // ANIMATED COUNTERS
+    const counters = document.querySelectorAll("[data-count]");
 
-    function animateCounter(element) {
+    const animateCounter = (element) => {
         const target = Number(element.dataset.count);
 
         if (!Number.isFinite(target)) return;
 
-        if (reducedMotion) {
-            element.textContent = String(target).padStart(2, "0");
-            return;
-        }
-
-        const duration = 1100;
+        const duration = 900;
         const startTime = performance.now();
 
-        function updateCounter(currentTime) {
+        const updateCounter = (currentTime) => {
             const progress = Math.min(
                 (currentTime - startTime) / duration,
                 1
             );
 
-            const easedProgress = 1 - Math.pow(1 - progress, 4);
-            const currentValue = Math.floor(target * easedProgress);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(target * eased);
 
-            element.textContent = String(currentValue).padStart(2, "0");
+            element.textContent = String(current).padStart(2, "0");
 
             if (progress < 1) {
                 requestAnimationFrame(updateCounter);
-            } else {
-                element.textContent = String(target).padStart(2, "0");
             }
-        }
+        };
 
         requestAnimationFrame(updateCounter);
-    }
+    };
 
-    if ("IntersectionObserver" in window && !reducedMotion) {
-        const statsObserver = new IntersectionObserver(
+    if ("IntersectionObserver" in window) {
+        const counterObserver = new IntersectionObserver(
             (entries, observer) => {
-                entries.forEach(entry => {
+                entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         animateCounter(entry.target);
                         observer.unobserve(entry.target);
@@ -119,85 +115,142 @@ document.addEventListener("DOMContentLoaded", () => {
             { threshold: 0.5 }
         );
 
-        statNumbers.forEach(number => {
-            statsObserver.observe(number);
+        counters.forEach((counter) => {
+            counterObserver.observe(counter);
         });
     } else {
-        statNumbers.forEach(animateCounter);
+        counters.forEach(animateCounter);
     }
 
-    // ACTIVE NAVIGATION LINK
+    // ACTIVE NAVIGATION
     const sections = document.querySelectorAll("main section[id]");
-    const sectionLinks = document.querySelectorAll(".nav-links a");
+    const navItems = document.querySelectorAll(".nav-links a");
 
-    if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window && sections.length) {
         const sectionObserver = new IntersectionObserver(
-            entries => {
-                entries.forEach(entry => {
+            (entries) => {
+                entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        sectionLinks.forEach(link => {
-                            link.classList.toggle(
-                                "active",
-                                link.getAttribute("href") === `#${entry.target.id}`
-                            );
+                        const activeId = entry.target.id;
+
+                        navItems.forEach((link) => {
+                            const isActive =
+                                link.getAttribute("href") === `#${activeId}`;
+
+                            link.classList.toggle("active", isActive);
                         });
                     }
                 });
             },
             {
-                rootMargin: "-30% 0px -60% 0px"
+                rootMargin: "-35% 0px -55% 0px"
             }
         );
 
-        sections.forEach(section => {
+        sections.forEach((section) => {
             sectionObserver.observe(section);
         });
     }
 
-    // FAQ ACCORDION
+    // FAQ ACCORDION: KEEP ONLY ONE OPEN
     const faqItems = document.querySelectorAll(".faq-item");
 
-    faqItems.forEach(item => {
+    faqItems.forEach((item) => {
         item.addEventListener("toggle", () => {
-            if (item.open) {
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        otherItem.open = false;
-                    }
-                });
-            }
+            if (!item.open) return;
+
+            faqItems.forEach((otherItem) => {
+                if (otherItem !== item) {
+                    otherItem.open = false;
+                }
+            });
         });
     });
+
+    // PAGE SCROLL PROGRESS
+    const pageProgress = document.getElementById("pageProgress");
+
+    const updatePageProgress = () => {
+        if (!pageProgress) return;
+
+        const scrollableHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress =
+            scrollableHeight > 0
+                ? (window.scrollY / scrollableHeight) * 100
+                : 0;
+
+        pageProgress.style.width = `${progress}%`;
+    };
+
+    window.addEventListener("scroll", updatePageProgress, {
+        passive: true
+    });
+
+    updatePageProgress();
 
     // CONTACT FORM
     const contactForm = document.getElementById("contactForm");
     const formStatus = document.getElementById("formStatus");
 
     if (contactForm && formStatus) {
-        const submitButton = contactForm.querySelector(
-            "button[type='submit']"
-        );
-
-        contactForm.addEventListener("submit", async event => {
+        contactForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            if (!contactForm.reportValidity()) return;
+            const submitButton = contactForm.querySelector(
+                "button[type='submit']"
+            );
 
             const formData = new FormData(contactForm);
 
-            ["name", "email", "subject", "message", "website"].forEach(field => {
-                const value = formData.get(field);
+            const name = String(formData.get("name") || "").trim();
+            const email = String(formData.get("email") || "").trim();
+            const subject = String(formData.get("subject") || "").trim();
+            const message = String(formData.get("message") || "").trim();
 
-                if (typeof value === "string") {
-                    formData.set(field, value.trim());
-                }
-            });
+            if (name.length < 2 || name.length > 80) {
+                showFormMessage(
+                    "Name must be between 2 and 80 characters.",
+                    "error"
+                );
+                return;
+            }
 
-            formStatus.textContent = "";
-            formStatus.className = "form-status";
+            if (
+                email.length > 254 ||
+                !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)
+            ) {
+                showFormMessage("Please enter a valid email address.", "error");
+                return;
+            }
 
-            submitButton.disabled = true;
-            submitButton.textContent = "Sending...";
+            if (subject.length < 3 || subject.length > 120) {
+                showFormMessage(
+                    "Subject must be between 3 and 120 characters.",
+                    "error"
+                );
+                return;
+            }
+
+            if (message.length < 10 || message.length > 3000) {
+                showFormMessage(
+                    "Message must be between 10 and 3,000 characters.",
+                    "error"
+                );
+                return;
+            }
+
+            const originalButtonContent = submitButton
+                ? submitButton.innerHTML
+                : "";
+
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.innerHTML = "SENDING...";
+            }
+
+            showFormMessage("Sending your message...", "");
 
             try {
                 const response = await fetch("/api/contact", {
@@ -205,42 +258,43 @@ document.addEventListener("DOMContentLoaded", () => {
                     body: formData
                 });
 
-                const contentType = response.headers.get("content-type") || "";
+                const result = await response.json();
 
-                let result = {};
-
-                if (contentType.includes("application/json")) {
-                    result = await response.json();
-                } else {
-                    const message = await response.text();
-                    result.message = message;
-                }
-
-                if (!response.ok) {
+                if (!response.ok || !result.ok) {
                     throw new Error(
-                        result.message ||
-                        result.detail ||
-                        "Unable to send your message."
+                        result.message || "Unable to send your message."
                     );
                 }
 
-                formStatus.textContent =
-                    result.message || "Your message was sent successfully!";
+                showFormMessage(
+                    result.message || "Your message was sent successfully.",
+                    "success"
+                );
 
-                formStatus.classList.add("success");
                 contactForm.reset();
-
             } catch (error) {
-                formStatus.textContent =
-                    error.message || "Something went wrong. Please try again.";
-
-                formStatus.classList.add("error");
-
+                showFormMessage(
+                    error.message ||
+                    "Something went wrong. Please try again.",
+                    "error"
+                );
             } finally {
-                submitButton.disabled = false;
-                submitButton.innerHTML = "Send Message ↗";
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalButtonContent;
+                }
             }
         });
     }
 
+    function showFormMessage(message, type) {
+        if (!formStatus) return;
+
+        formStatus.textContent = message;
+        formStatus.className = "form-status";
+
+        if (type) {
+            formStatus.classList.add(type);
+        }
+    }
 });

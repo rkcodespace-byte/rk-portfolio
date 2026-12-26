@@ -1,42 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050816">
-    <meta name="description" content="Ramkumar — aspiring Software Engineer and Python Backend Developer. Explore projects, skills and education.">
-    <title>RK.CODESPACE | Ramkumar</title>
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="description" content="Ramkumar — Python Backend Developer and MCA student. Explore backend projects, skills, education and software engineering work.">
+    <meta property="og:title" content="RK.CODESPACE — Ramkumar">
+    <meta property="og:description" content="Building reliable backend systems and intelligent software experiences.">
+    <title>RK.CODESPACE — Python Backend Developer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-<div class="page-noise"></div>
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
-<div class="ambient ambient-three"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="page-progress" id="pageProgress"></div>
 
 <header class="site-header">
-    <nav class="navbar container">
-        <a class="logo" href="#home">RK<span>.</span><small>CODESPACE</small></a>
+    <nav class="navbar container" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="RK Codespace home">
+            <span class="brand-mark">RK</span>
+            <span class="brand-name">RK<span>.</span>CODESPACE</span>
+        </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
-            <span></span><span></span><span></span>
+        <span class="nav-center-label">PERSONAL PORTFOLIO / 2026</span>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            <span></span><span></span>
         </button>
 
         <div class="nav-links" id="navLinks">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#journey">Journey</a>
-            <a href="#contact">Contact</a>
+            <a href="#about">ABOUT</a>
+            <a href="#skills">CAPABILITIES</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#journey">JOURNEY</a>
+            <a href="#contact">CONTACT</a>
         </div>
 
-        <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+        <a href="#contact" class="nav-menu-link">
+            <i></i> LET'S TALK
+        </a>
     </nav>
 </header>
 
@@ -44,393 +53,531 @@
 
     <!-- HERO -->
     <section class="hero container" id="home">
-        <div class="hero-content reveal">
-            <div class="eyebrow">
-                <span class="status-dot"></span>
-                OPEN TO LEARNING & OPPORTUNITIES
+        <div class="hero-copy reveal">
+            <p class="eyebrow"><span></span> SOFTWARE ENGINEER IN PROGRESS</p>
+
+            <h1>
+                BUILD.<br>
+                LEARN.<br>
+                <span>IMPROVE.</span><br>
+                REPEAT.
+            </h1>
+
+            <div class="hero-description">
+                <span class="description-index">01 / INTRODUCTION</span>
+                <p>
+                    I'm Ramkumar, a Python Backend Developer and MCA student.
+                    I build practical software, explore backend engineering
+                    and turn ideas into working applications.
+                </p>
             </div>
-
-            <p class="hero-intro">Hello, I'm <span>Ramkumar</span>.</p>
-            <h1>Building<br><span class="gradient-text">Backend Solutions.</span></h1>
-
-            <p class="hero-description">
-                An MCA student and aspiring Software Engineer passionate about
-                Python, backend development, APIs and turning ideas into useful
-                software applications.
-            </p>
 
             <div class="hero-actions">
-                <a href="#contact" class="button button-primary">Let's Connect ↗</a>
-                <a href="#projects" class="button button-secondary">Explore My Work ↓</a>
+                <a href="#projects" class="button button-primary">
+                    EXPLORE PROJECTS <span>↗</span>
+                </a>
+                <a href="/static/resume.pdf" class="button button-outline"
+                   target="_blank" rel="noopener noreferrer">
+                    VIEW RESUME <span>↗</span>
+                </a>
             </div>
 
-            <div class="hero-socials">
-                <a href="https://github.com/rkcodespace-byte" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <i></i>
-                <a href="https://www.linkedin.com/in/rkcodespace/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                <i></i>
-                <a href="mailto:rk.codespace@gmail.com">Email ↗</a>
-            </div>
-
-            <div class="hero-location">
-                <span class="location-pulse"></span>
-                Based in Bengaluru, India
-            </div>
-        </div>
-
-        <div class="hero-visual reveal">
-            <div class="visual-grid"></div>
-            <div class="visual-glow"></div>
-            <div class="visual-ring ring-one"></div>
-            <div class="visual-ring ring-two"></div>
-            <div class="visual-ring ring-three"></div>
-
-            <div class="cube-scene">
-                <div class="cube">
-                    <div class="cube-face cube-front"><span>RK</span></div>
-                    <div class="cube-face cube-back"></div>
-                    <div class="cube-face cube-right"></div>
-                    <div class="cube-face cube-left"></div>
-                    <div class="cube-face cube-top"></div>
-                    <div class="cube-face cube-bottom"></div>
+            <div class="hero-bottom-meta">
+                <div class="social-links">
+                    <a href="https://github.com/rkcodespace-byte" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+                    <a href="https://www.linkedin.com/in/rkcodespace/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+                    <a href="mailto:rk.codespace@gmail.com">EMAIL ↗</a>
                 </div>
+                <span class="location-label"><i></i> BENGALURU, INDIA</span>
             </div>
-
-            <div class="orbit-node node-one"></div>
-            <div class="orbit-node node-two"></div>
-            <div class="orbit-node node-three"></div>
-
-            <div class="floating-card float-python">
-                <span class="float-icon">Py</span>
-                <span><b>Python</b><small>Core language</small></span>
-            </div>
-
-            <div class="floating-card float-api">
-                <span class="float-icon">&lt;/&gt;</span>
-                <span><b>FastAPI</b><small>Backend APIs</small></span>
-            </div>
-
-            <div class="floating-card float-database">
-                <span class="float-icon">▤</span>
-                <span><b>Database</b><small>SQL · SQLite</small></span>
-            </div>
-
-            <div class="floating-card float-code">
-                <span class="code-indicator"></span>
-                <span><b>BUILDING</b><small>Something useful</small></span>
-            </div>
-
-            <div class="visual-caption">BUILD · CODE · INNOVATE</div>
         </div>
+
+        <div class="hero-art reveal" aria-label="Abstract architectural concrete structure with a crimson illuminated core">
+            <div class="art-coordinate coordinate-top">FIG. 001 / DIGITAL ARCHITECTURE</div>
+
+            <div class="landscape">
+                <div class="mountain mountain-back"></div>
+                <div class="mountain mountain-left"></div>
+                <div class="mountain mountain-right"></div>
+                <div class="ground-plane"></div>
+                <div class="ground-reflection"></div>
+            </div>
+
+            <div class="structure">
+                <div class="structure-shadow"></div>
+                <div class="structure-core"></div>
+                <div class="structure-panel">
+                    <div class="panel-grid"></div>
+                    <div class="panel-edge"></div>
+                </div>
+                <div class="structure-base"></div>
+            </div>
+
+            <div class="art-red-light"></div>
+            <div class="art-cross cross-one"></div>
+            <div class="art-cross cross-two"></div>
+
+            <div class="art-side-note">
+                <span>001 — CURRENT FOCUS</span>
+                <strong>BACKEND<br>ENGINEERING</strong>
+                <small>Python / FastAPI / APIs</small>
+            </div>
+
+            <div class="art-caption">
+                <span>FORM FOLLOWS FUNCTION.</span>
+                <span>RK / 2026</span>
+            </div>
+
+            <div class="art-bottom-line">
+                <span></span>
+                <small>BUILDING SYSTEMS THAT WORK.</small>
+            </div>
+        </div>
+
+        <div class="hero-index">01 <span>—</span> 06</div>
     </section>
 
-    <!-- STATS -->
-    <section class="stats-wrap container reveal">
-        <div class="stats-heading"><span>AT A GLANCE</span><i></i></div>
-        <div class="quick-stats">
-            <div class="stat-item">
-                <strong data-count="5">05</strong>
-                <span>Featured Projects</span>
+    <!-- SELECTED STATISTICS -->
+    <section class="metrics container reveal">
+        <div class="metrics-heading">
+            <span>AT A GLANCE</span>
+            <span class="metrics-line"></span>
+            <span>RK.CODESPACE / 2026</span>
+        </div>
+        <div class="metrics-grid">
+            <div class="metric">
+                <strong data-count="6">06</strong>
+                <span>PROJECTS</span>
             </div>
-            <div class="stat-item">
-                <strong data-count="8">08</strong>
-                <span>Core Technologies</span>
+            <div class="metric">
+                <strong data-count="6">06</strong>
+                <span>LIVE DEMOS</span>
             </div>
-            <div class="stat-item">
-                <strong data-count="5">05</strong>
-                <span>Live Project Demos</span>
-            </div>
-            <div class="stat-item">
+            <div class="metric">
                 <strong data-count="2">02</strong>
-                <span>Academic Group Projects</span>
+                <span>GROUP PROJECTS</span>
+            </div>
+            <div class="metric">
+                <strong>01</strong>
+                <span>CORE FOCUS — PYTHON</span>
             </div>
         </div>
     </section>
 
     <!-- ABOUT -->
     <section class="section container" id="about">
-        <div class="section-heading reveal">
-            <span class="section-kicker">01 / ABOUT ME</span>
-            <h2>Curious mind.<br><span class="gradient-text">Builder's mindset.</span></h2>
-            <p>A little about who I am and what drives me.</p>
+        <div class="section-topline reveal">
+            <span>01 / ABOUT</span>
+            <span>THE PERSON BEHIND THE CODE</span>
         </div>
 
-        <div class="about-layout">
-            <article class="glass-card about-main reveal">
-                <div class="card-overline"><span class="tiny-blue-dot"></span> THE PERSON BEHIND THE CODE</div>
-                <h3>I enjoy turning<br>problems into <span class="gradient-text">solutions.</span></h3>
+        <div class="section-intro reveal">
+            <h2>ENGINEERING<br>WITH <span>INTENTION.</span></h2>
+            <p>
+                Curious about how things work. Focused on building things
+                that solve real problems.
+            </p>
+        </div>
 
+        <div class="about-grid">
+            <article class="about-main reveal">
+                <span class="micro-label">A LITTLE ABOUT ME</span>
+                <h3>Turning ideas<br>into <span>working software.</span></h3>
                 <p>
                     I'm Ramkumar, currently pursuing my Master of Computer
                     Applications at Jain (Deemed-to-be University), Bengaluru.
-                    My interest lies in building software, understanding how
-                    systems work behind the scenes and continuously improving
-                    my development skills.
+                    My primary interest is Python backend development, where
+                    I enjoy designing application logic, building APIs and
+                    understanding how systems work behind the scenes.
                 </p>
-
                 <p>
-                    I learn best by building. From task management tools to
-                    academic analytics systems, every project helps me
-                    strengthen my programming and problem-solving foundation.
+                    I learn by building. Each project gives me an opportunity
+                    to strengthen my programming foundations, improve my
+                    problem-solving approach and explore practical software
+                    engineering concepts.
                 </p>
-
                 <div class="about-tags">
-                    <span>Problem Solving</span>
-                    <span>Continuous Learning</span>
-                    <span>Backend Development</span>
+                    <span>PYTHON BACKEND</span>
+                    <span>PROBLEM SOLVING</span>
+                    <span>CONTINUOUS LEARNING</span>
                 </div>
             </article>
 
-            <div class="about-side">
-                <article class="glass-card focus-card reveal">
-                    <div class="focus-icon">⌘</div>
-                    <span class="card-overline">MY CURRENT FOCUS</span>
-                    <h3>Python Backend</h3>
-                    <p>Building APIs, application logic and reliable backend services.</p>
-                    <div class="focus-line"><span></span></div>
-                </article>
-
-                <article class="glass-card focus-card reveal">
-                    <div class="focus-icon">⌁</div>
-                    <span class="card-overline">MY APPROACH</span>
-                    <h3>Learn by Building</h3>
-                    <p>Exploring ideas, writing code, testing and improving through projects.</p>
-                    <div class="focus-line"><span></span></div>
-                </article>
-            </div>
+            <aside class="about-aside reveal">
+                <div class="aside-block">
+                    <span class="micro-label">01 / CURRENT ROLE</span>
+                    <h3>Python Backend<br>Developer</h3>
+                    <p>Focused on APIs, backend logic and application development.</p>
+                </div>
+                <div class="aside-block">
+                    <span class="micro-label">02 / WORKING PRINCIPLE</span>
+                    <h3>Learn.<br>Build. Improve.</h3>
+                    <p>Practical learning through experimentation and projects.</p>
+                </div>
+                <div class="aside-block">
+                    <span class="micro-label">03 / AVAILABILITY</span>
+                    <h3>Open to<br>Opportunities.</h3>
+                    <p>Interested in software development internships and collaborations.</p>
+                </div>
+            </aside>
         </div>
 
-        <div class="resume-row glass-card reveal">
-            <div class="resume-copy">
-                <span class="resume-icon">PDF</span>
-                <div>
-                    <h3>Want to know more about me?</h3>
-                    <p>View or download my resume.</p>
-                </div>
+        <div class="resume-strip reveal">
+            <div>
+                <span class="micro-label">PROFILE DOCUMENT / PDF</span>
+                <h3>More about my experience.</h3>
             </div>
-
             <div class="resume-actions">
-                <a class="button button-secondary" href="/static/resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
-                <a class="button button-primary" href="/static/resume.pdf" download="Ramkumar-Resume.pdf">Download ↓</a>
+                <a href="/static/resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link">VIEW RESUME ↗</a>
+                <a href="/static/resume.pdf" download="Ramkumar-Resume.pdf" class="text-link red-link">DOWNLOAD ↓</a>
             </div>
         </div>
     </section>
 
     <!-- SKILLS -->
     <section class="section container" id="skills">
-        <div class="section-heading reveal">
-            <span class="section-kicker">02 / MY TOOLKIT</span>
-            <h2>Tools of the <span class="gradient-text">trade.</span></h2>
-            <p>Technologies I'm learning and using across my projects.</p>
+        <div class="section-topline reveal">
+            <span>02 / CAPABILITIES</span>
+            <span>TOOLS & TECHNOLOGIES</span>
         </div>
 
-        <div class="skill-groups">
-            <article class="glass-card skill-group reveal">
-                <div class="skill-group-head">
-                    <div class="skill-group-icon">01</div>
-                    <div><span>FOUNDATION</span><h3>Programming</h3></div>
+        <div class="section-intro reveal">
+            <h2>THE TOOLS<br>OF <span>THE TRADE.</span></h2>
+            <p>
+                Technologies I use in projects and areas I'm actively
+                developing.
+            </p>
+        </div>
+
+        <div class="capability-list">
+            <article class="capability reveal">
+                <span class="cap-number">01</span>
+                <div class="cap-title">
+                    <span>FOUNDATION</span>
+                    <h3>Programming</h3>
                 </div>
-                <p>Writing clean code and developing problem-solving skills.</p>
-                <div class="skill-chips">
-                    <span><b>Py</b> Python</span>
-                    <span><b>NP</b> NumPy</span>
-                    <span><b>Pd</b> Pandas</span>
+                <div class="cap-items">
+                    <span>Python</span>
                 </div>
+                <span class="cap-symbol">↗</span>
             </article>
 
-            <article class="glass-card skill-group reveal">
-                <div class="skill-group-head">
-                    <div class="skill-group-icon">02</div>
-                    <div><span>DEVELOPMENT</span><h3>Backend & APIs</h3></div>
+            <article class="capability reveal">
+                <span class="cap-number">02</span>
+                <div class="cap-title">
+                    <span>SERVER SIDE</span>
+                    <h3>Backend & APIs</h3>
                 </div>
-                <p>Creating application logic and connecting services through APIs.</p>
-                <div class="skill-chips">
-                    <span><b>FA</b> FastAPI</span>
-                    <span><b>API</b> REST APIs</span>
-                    <span><b>VS</b> VS Code</span>
+                <div class="cap-items">
+                    <span>FastAPI</span>
+                    <span>REST APIs</span>
                 </div>
+                <span class="cap-symbol">↗</span>
             </article>
 
-            <article class="glass-card skill-group reveal">
-                <div class="skill-group-head">
-                    <div class="skill-group-icon">03</div>
-                    <div><span>DATA & TOOLS</span><h3>Databases</h3></div>
+            <article class="capability reveal">
+                <span class="cap-number">03</span>
+                <div class="cap-title">
+                    <span>DATA</span>
+                    <h3>Databases</h3>
                 </div>
-                <p>Working with structured data, queries and version control.</p>
-                <div class="skill-chips">
-                    <span><b>DB</b> SQLite</span>
-                    <span><b>SQL</b> SQL</span>
-                    <span><b>GH</b> Git & GitHub</span>
+                <div class="cap-items">
+                    <span>PostgreSQL</span>
+                    <span>SQLite</span>
+                    <span>SQL</span>
                 </div>
+                <span class="cap-symbol">↗</span>
             </article>
+
+            <article class="capability reveal">
+                <span class="cap-number">04</span>
+                <div class="cap-title">
+                    <span>INTEGRATION</span>
+                    <h3>AI & Security</h3>
+                </div>
+                <div class="cap-items">
+                    <span>Google Gemini API</span>
+                    <span>JWT</span>
+                    <span>Password Hashing</span>
+                </div>
+                <span class="cap-symbol">↗</span>
+            </article>
+
+            <article class="capability reveal">
+                <span class="cap-number">05</span>
+                <div class="cap-title">
+                    <span>WORKFLOW</span>
+                    <h3>Developer Tools</h3>
+                </div>
+                <div class="cap-items">
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>Docker</span>
+                </div>
+                <span class="cap-symbol">↗</span>
+            </article>
+        </div>
+
+        <div class="learning-note reveal">
+            <span class="micro-label">CURRENTLY EXPLORING</span>
+            <p>DATA STRUCTURES & ALGORITHMS <i></i> AWS <i></i> SYSTEM DESIGN</p>
         </div>
     </section>
 
     <!-- PROJECTS -->
     <section class="section container" id="projects">
-        <div class="section-heading reveal">
-            <span class="section-kicker">03 / SELECTED WORK</span>
-            <h2>Ideas turned into <span class="gradient-text">projects.</span></h2>
-            <p>A selection of applications and academic work I've built.</p>
+        <div class="section-topline reveal">
+            <span>03 / SELECTED WORK</span>
+            <span>DESIGNING & BUILDING</span>
+        </div>
+
+        <div class="section-intro reveal">
+            <h2>BUILT WITH<br><span>PURPOSE.</span></h2>
+            <p>
+                A collection of backend applications, visualizers and
+                software projects.
+            </p>
+        </div>
+
+        <!-- FLAGSHIP -->
+        <article class="featured-project reveal">
+            <div class="featured-visual">
+                <div class="featured-topline">
+                    <span>RK / FEATURED PROJECT 001</span>
+                    <span class="live-indicator"><i></i> LIVE</span>
+                </div>
+                <div class="forge-visual">
+                    <div class="forge-glow"></div>
+                    <div class="forge-frame">
+                        <div class="forge-frame-top">CODEFORGE <span>AI</span></div>
+                        <div class="forge-editor">
+                            <div class="editor-bar"><i></i><i></i><i></i><span>main.py</span></div>
+                            <div class="editor-code">
+                                <span><b>01</b> <em>from</em> fastapi <em>import</em> FastAPI</span>
+                                <span><b>02</b></span>
+                                <span><b>03</b> app = FastAPI()</span>
+                                <span><b>04</b></span>
+                                <span><b>05</b> <em>@app.get</em>(<q>"/build"</q>)</span>
+                                <span><b>06</b> <strong>def</strong> create_solution():</span>
+                                <span><b>07</b> &nbsp;&nbsp;&nbsp; <i>return</i> <q>"Build something."</q></span>
+                            </div>
+                        </div>
+                        <div class="forge-footer"><span>AI ENGINEERING PLATFORM</span><span>v3.3.0</span></div>
+                    </div>
+                    <div class="forge-orbit orbit-a"></div>
+                    <div class="forge-orbit orbit-b"></div>
+                </div>
+                <div class="featured-bottomline">
+                    <span>01 / FLAGSHIP</span>
+                    <span>AI-POWERED SOFTWARE ENGINEERING</span>
+                </div>
+            </div>
+
+            <div class="featured-info">
+                <span class="micro-label">FLAGSHIP PROJECT / 001</span>
+                <h3>CODEFORGE<br><span>AI.</span></h3>
+                <p>
+                    An AI-powered software engineering platform built to
+                    assist developers with coding, explanations, debugging
+                    and code analysis through an integrated AI experience.
+                </p>
+
+                <div class="feature-points">
+                    <span><i>↗</i> AI Assistant</span>
+                    <span><i>↗</i> Code Generator & Explainer</span>
+                    <span><i>↗</i> AI Debugger</span>
+                    <span><i>↗</i> Bug Detector</span>
+                </div>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>FastAPI</span>
+                    <span>Gemini API</span>
+                    <span>PostgreSQL</span>
+                    <span>JWT</span>
+                    <span>Docker</span>
+                </div>
+
+                <div class="featured-actions">
+                    <a href="https://codeforge-ai-9h5f.onrender.com/" target="_blank" rel="noopener noreferrer" class="button button-primary">LIVE PROJECT ↗</a>
+                    <a href="https://github.com/rkcodespace-byte/CodeForge-AI" target="_blank" rel="noopener noreferrer" class="button button-outline">SOURCE CODE ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- SECONDARY PROJECTS -->
+        <div class="project-section-heading reveal">
+            <span>MORE SELECTED PROJECTS</span>
+            <span>002 — 006</span>
         </div>
 
         <div class="projects-grid">
 
-            <article class="glass-card project-card reveal">
-                <div class="project-preview preview-postfix">
-                    <div class="preview-top"><span>RK / PROJECT 01</span><span class="preview-live"><i></i> LIVE</span></div>
-                    <div class="project-mock-content">
-                        <strong>POSTFIX</strong>
-                        <div class="expression">A + B * C</div>
-                        <small>EXPRESSION VISUALIZER</small>
-                    </div>
-                    <div class="preview-label">POSTFIX VISUALIZER</div>
-                </div>
-                <div class="project-body">
-                    <div class="project-topline"><span class="project-number">01 — DSA PROJECT</span><span class="project-status"><i></i> Deployed</span></div>
-                    <h3>Postfix Visualizer</h3>
-                    <p>An interactive project for visualizing postfix expressions and understanding expression conversion.</p>
-                    <div class="tags"><span>Python</span><span>DSA</span><span>Expressions</span></div>
-                    <div class="project-links">
-                        <a class="project-demo" href="https://postfix-visualizer.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="glass-card project-card reveal">
-                <div class="project-preview preview-taskflow">
-                    <div class="preview-top"><span>RK / PROJECT 02</span><span class="preview-live"><i></i> LIVE</span></div>
-                    <div class="mock-dashboard">
-                        <div class="mock-sidebar"><b>◈</b><i></i><i></i><i></i><i></i></div>
-                        <div class="mock-main">
-                            <div class="mock-heading">Good morning 👋<small>Here's your task overview</small></div>
-                            <div class="mock-metrics"><i></i><i></i><i></i></div>
-                            <div class="mock-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                        </div>
-                    </div>
-                    <div class="preview-label">TASK MANAGEMENT SYSTEM</div>
-                </div>
-                <div class="project-body">
-                    <div class="project-topline"><span class="project-number">02 — WEB APP</span><span class="project-status"><i></i> Deployed</span></div>
-                    <h3>TaskFlow</h3>
-                    <p>A task management application featuring authentication, task tracking, priorities, due dates, calendar and dashboard statistics.</p>
-                    <div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span></div>
-                    <div class="project-links">
-                        <a class="project-demo" href="https://taskflow-j533.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="glass-card project-card reveal">
-                <div class="project-preview preview-plantx">
-                    <div class="preview-top"><span>RK / PROJECT 03</span><span class="preview-live"><i></i> LIVE</span></div>
-                    <div class="plant-dashboard">
-                        <div class="plant-brand">✳ Plant<span>X</span><small>SMART AGRICULTURE</small></div>
-                        <div class="plant-data"><div>Crop health <b>◉</b></div><div>Market insights <b>↗</b></div><div>Analytics <b>▥</b></div></div>
-                    </div>
-                    <div class="preview-label">CROP MARKET INTELLIGENCE</div>
-                </div>
-                <div class="project-body">
-                    <div class="project-topline"><span class="project-number">03 — GROUP PROJECT</span><span class="project-status"><i></i> Deployed</span></div>
-                    <h3>PlantX</h3>
-                    <p>A Smart Agriculture and Crop Market Intelligence System developed as an MCA group project.</p>
-                    <div class="tags"><span>Python</span><span>FastAPI</span><span>Data Analysis</span></div>
-                    <div class="project-links">
-                        <a class="project-demo" href="https://plantx-hngl.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="glass-card project-card reveal">
-                <div class="project-preview preview-bankx">
-                    <div class="preview-top"><span>RK / PROJECT 04</span><span class="preview-live"><i></i> LIVE</span></div>
-                    <div class="bank-dashboard">
-                        <div class="bank-brand">◈ BANK<span>X</span><small>FINANCIAL ANALYTICS</small></div>
+            <article class="project-card reveal">
+                <div class="project-art art-bankx">
+                    <span class="project-art-index">PROJECT / 002</span>
+                    <div class="bank-art">
+                        <span class="bank-word">BANK<span>X</span></span>
                         <div class="bank-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <small>FINANCIAL ANALYTICS</small>
                     </div>
-                    <div class="preview-label">BANKING & FINANCIAL ANALYSIS</div>
+                    <span class="project-art-type">BANKING SYSTEM</span>
                 </div>
-                <div class="project-body">
-                    <div class="project-topline"><span class="project-number">04 — GROUP PROJECT</span><span class="project-status"><i></i> Deployed</span></div>
+                <div class="project-card-body">
+                    <div class="project-meta"><span>GROUP PROJECT</span><span>02 / 06</span></div>
                     <h3>BankX</h3>
                     <p>A Banking Transaction and Financial Analysis System focused on customer, account and transaction management.</p>
                     <div class="tags"><span>Python</span><span>SQLite</span><span>Pandas</span></div>
-                    <div class="project-links">
-                        <a class="project-demo" href="https://bankx-project-1.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <div class="project-card-links">
+                        <a href="https://bankx-project-1.onrender.com/" target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
                     </div>
                 </div>
             </article>
 
-            <article class="glass-card project-card reveal">
-                <div class="project-preview preview-sorting">
-                    <div class="preview-top"><span>RK / PROJECT 05</span><span class="preview-live"><i></i> LIVE</span></div>
-                    <div class="sorting-dashboard">
-                        <div class="sorting-title">Sorting <span>Studio.</span><small>SHELL SORT VISUALIZER</small></div>
-                        <div class="sort-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <div class="sort-console"><span>GAP SEQUENCE</span><b>n/2 → n/4 → 1</b></div>
+            <article class="project-card reveal">
+                <div class="project-art art-plantx">
+                    <span class="project-art-index">PROJECT / 003</span>
+                    <div class="plant-art">
+                        <span>✳</span>
+                        <strong>Plant<span>X</span></strong>
+                        <small>SMART AGRICULTURE</small>
+                        <div class="plant-lines"><i></i><i></i><i></i></div>
                     </div>
-                    <div class="preview-label">ALGORITHM VISUALIZATION</div>
+                    <span class="project-art-type">CROP INTELLIGENCE</span>
                 </div>
-                <div class="project-body">
-                    <div class="project-topline"><span class="project-number">05 — DSA PROJECT</span><span class="project-status"><i></i> Deployed</span></div>
+                <div class="project-card-body">
+                    <div class="project-meta"><span>GROUP PROJECT</span><span>03 / 06</span></div>
+                    <h3>PlantX</h3>
+                    <p>A Smart Agriculture and Crop Market Intelligence System developed as an MCA group project.</p>
+                    <div class="tags"><span>Python</span><span>FastAPI</span><span>Data Analysis</span></div>
+                    <div class="project-card-links">
+                        <a href="https://plantx-hngl.onrender.com/" target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-art art-sorting">
+                    <span class="project-art-index">PROJECT / 004</span>
+                    <div class="sorting-art">
+                        <strong>SORTING<br><span>STUDIO.</span></strong>
+                        <div class="sorting-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <small>ALGORITHM VISUALIZATION</small>
+                    </div>
+                    <span class="project-art-type">SHELL SORT</span>
+                </div>
+                <div class="project-card-body">
+                    <div class="project-meta"><span>DSA PROJECT</span><span>04 / 06</span></div>
                     <h3>Sorting Studio</h3>
                     <p>An interactive Shell Sort visualizer that demonstrates sorting steps and displays execution time.</p>
                     <div class="tags"><span>Python</span><span>DSA</span><span>Shell Sort</span></div>
-                    <div class="project-links">
-                        <a class="project-demo" href="https://sorting-studio.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <div class="project-card-links">
+                        <a href="https://sorting-studio.onrender.com/" target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
                     </div>
                 </div>
             </article>
 
+            <article class="project-card reveal">
+                <div class="project-art art-postfix">
+                    <span class="project-art-index">PROJECT / 005</span>
+                    <div class="postfix-art">
+                        <span class="postfix-expression">A + B × C</span>
+                        <span class="postfix-arrow">↓</span>
+                        <strong>ABC*+</strong>
+                        <small>EXPRESSION VISUALIZER</small>
+                    </div>
+                    <span class="project-art-type">DATA STRUCTURES</span>
+                </div>
+                <div class="project-card-body">
+                    <div class="project-meta"><span>DSA PROJECT</span><span>05 / 06</span></div>
+                    <h3>Postfix Visualizer</h3>
+                    <p>An interactive project for visualizing postfix expressions and understanding expression conversion.</p>
+                    <div class="tags"><span>Python</span><span>DSA</span><span>Expressions</span></div>
+                    <div class="project-card-links">
+                        <a href="https://postfix-visualizer.onrender.com/" target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-art art-taskflow">
+                    <span class="project-art-index">PROJECT / 006</span>
+                    <div class="task-art">
+                        <div class="task-window">
+                            <div class="task-window-head"><i></i><i></i><i></i><span>TASKFLOW</span></div>
+                            <div class="task-window-body">
+                                <div class="task-window-side"></div>
+                                <div class="task-window-main"><b>Good morning.</b><i></i><i></i><i></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="project-art-type">TASK MANAGEMENT</span>
+                </div>
+                <div class="project-card-body">
+                    <div class="project-meta"><span>WEB APPLICATION</span><span>06 / 06</span></div>
+                    <h3>TaskFlow</h3>
+                    <p>A task management application featuring authentication, task tracking, priorities, due dates, calendar and dashboard statistics.</p>
+                    <div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span></div>
+                    <div class="project-card-links">
+                        <a href="https://taskflow-j533.onrender.com/" target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+                        <a href="https://github.com/rkcodespace-byte?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+                    </div>
+                </div>
+            </article>
         </div>
     </section>
 
     <!-- JOURNEY -->
     <section class="section container" id="journey">
-        <div class="section-heading reveal">
-            <span class="section-kicker">04 / MY JOURNEY</span>
-            <h2>Learning today.<br><span class="gradient-text">Building for tomorrow.</span></h2>
-            <p>My academic journey and the foundation I'm building.</p>
+        <div class="section-topline reveal">
+            <span>04 / THE JOURNEY</span>
+            <span>EDUCATION & DEVELOPMENT</span>
         </div>
 
-        <div class="journey-layout">
-            <div class="timeline">
-                <article class="timeline-item reveal">
-                    <div class="timeline-marker"><span></span></div>
-                    <div class="glass-card timeline-card">
-                        <div class="timeline-meta"><span>2026 — 2028</span><b class="current-label">CURRENTLY PURSUING</b></div>
+        <div class="section-intro reveal">
+            <h2>ALWAYS IN<br><span>PROGRESS.</span></h2>
+            <p>Building a strong foundation through education, practice and projects.</p>
+        </div>
+
+        <div class="journey-grid">
+            <div class="education-list">
+                <article class="education-item reveal">
+                    <span class="education-year">2026 — 2028</span>
+                    <div>
+                        <span class="micro-label">POSTGRADUATE / CURRENT</span>
                         <h3>Master of Computer Applications</h3>
                         <p>Jain (Deemed-to-be University), Bengaluru</p>
-                        <small>Postgraduate studies in Computer Applications</small>
                     </div>
+                    <span class="education-state">IN PROGRESS</span>
                 </article>
 
-                <article class="timeline-item reveal">
-                    <div class="timeline-marker"><span></span></div>
-                    <div class="glass-card timeline-card">
-                        <div class="timeline-meta"><span>2023 — 2026</span><b class="completed-label">COMPLETED</b></div>
+                <article class="education-item reveal">
+                    <span class="education-year">2023 — 2026</span>
+                    <div>
+                        <span class="micro-label">UNDERGRADUATE</span>
                         <h3>Bachelor of Computer Applications</h3>
                         <p>Sona College of Arts and Science, Salem</p>
-                        <small>Undergraduate studies in Computer Applications</small>
                     </div>
+                    <span class="education-state completed">COMPLETED</span>
                 </article>
             </div>
 
-            <aside class="glass-card journey-note reveal">
-                <span class="note-icon">✦</span>
-                <span class="card-overline">THE NEXT CHAPTER</span>
-                <h3>One line of code at a time.</h3>
-                <p>Strengthening my foundations in Python, DSA, SQL and backend engineering while building practical projects.</p>
-                <div class="learning-list">
-                    <span><i>01</i> Advanced Python</span>
-                    <span><i>02</i> Data Structures & Algorithms</span>
-                    <span><i>03</i> Backend Engineering</span>
-                    <span><i>04</i> APIs & Databases</span>
+            <aside class="next-chapter reveal">
+                <span class="micro-label">THE NEXT CHAPTER</span>
+                <h3>Better foundations.<br><span>Better systems.</span></h3>
+                <p>
+                    Strengthening core computer science concepts and expanding
+                    my backend engineering knowledge.
+                </p>
+                <div class="next-list">
+                    <span><i>01</i> Data Structures & Algorithms</span>
+                    <span><i>02</i> Advanced Python</span>
+                    <span><i>03</i> AWS & Cloud</span>
+                    <span><i>04</i> System Design</span>
                 </div>
             </aside>
         </div>
@@ -438,94 +585,97 @@
 
     <!-- FAQ -->
     <section class="section container" id="faq">
-        <div class="section-heading reveal">
-            <span class="section-kicker">05 / QUICK QUESTIONS</span>
-            <h2>A few things <span class="gradient-text">about me.</span></h2>
-            <p>Some quick answers about my work and interests.</p>
+        <div class="section-topline reveal">
+            <span>05 / QUICK QUESTIONS</span>
+            <span>ADDITIONAL INFORMATION</span>
+        </div>
+
+        <div class="section-intro reveal">
+            <h2>GOOD TO<br><span>KNOW.</span></h2>
+            <p>A few quick answers about my focus and interests.</p>
         </div>
 
         <div class="faq-list">
-            <details class="faq-item glass-card reveal">
-                <summary>What kind of developer are you aspiring to become?<span>+</span></summary>
+            <details class="faq-item reveal">
+                <summary><span>01</span> What kind of developer are you aspiring to become?<b>+</b></summary>
                 <p>I'm working towards becoming a Software Engineer, with a current focus on Python backend development and API engineering.</p>
             </details>
-
-            <details class="faq-item glass-card reveal">
-                <summary>Which technologies do you currently work with?<span>+</span></summary>
-                <p>My current toolkit includes Python, SQL, FastAPI, SQLite, NumPy, Pandas, Git, GitHub and VS Code.</p>
+            <details class="faq-item reveal">
+                <summary><span>02</span> Which technologies do you currently work with?<b>+</b></summary>
+                <p>My project toolkit includes Python, FastAPI, SQL, PostgreSQL, SQLite, Google Gemini API, JWT authentication, Git, GitHub and Docker.</p>
             </details>
-
-            <details class="faq-item glass-card reveal">
-                <summary>Are you open to internships and collaborations?<span>+</span></summary>
-                <p>Yes. I'm interested in learning opportunities, software development internships and collaborating on useful projects.</p>
+            <details class="faq-item reveal">
+                <summary><span>03</span> Are you open to internships and collaborations?<b>+</b></summary>
+                <p>Yes. I'm interested in software development internships, learning opportunities and collaborating on useful projects.</p>
             </details>
-
-            <details class="faq-item glass-card reveal">
-                <summary>Where can I see your projects?<span>+</span></summary>
-                <p>You can explore all five project cards above. Each project has a live demo link.</p>
+            <details class="faq-item reveal">
+                <summary><span>04</span> Where can I explore your work?<b>+</b></summary>
+                <p>Visit the selected projects section to access the live demos and available source code links.</p>
             </details>
         </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section container" id="contact">
-        <div class="contact-banner reveal">
-            <div class="contact-banner-glow"></div>
-            <span class="section-kicker">06 / GET IN TOUCH</span>
-            <h2>Have an idea?<br><span class="gradient-text">Let's make it happen.</span></h2>
-            <p>I'm always interested in connecting, learning and exploring new opportunities.</p>
+        <div class="contact-heading reveal">
+            <span class="section-kicker">06 / CONTACT</span>
+            <h2>LET'S BUILD<br><span>SOMETHING.</span></h2>
+            <p>Have an opportunity, an idea or a project in mind? Let's connect.</p>
         </div>
 
         <div class="contact-grid">
-            <div class="contact-info glass-card reveal">
-                <span class="card-overline">CONTACT DETAILS</span>
-                <h3>Let's start a conversation.</h3>
-                <p>Have an opportunity, project idea or just want to say hello? Feel free to reach out.</p>
+            <div class="contact-details reveal">
+                <span class="micro-label">GET IN TOUCH</span>
+                <h3>Start a conversation.</h3>
+                <p>I'm always interested in connecting, learning and exploring new opportunities.</p>
 
-                <a class="contact-link" href="mailto:rk.codespace@gmail.com">
-                    <span class="contact-icon">@</span>
-                    <span><small>EMAIL</small>rk.codespace@gmail.com</span><b>↗</b>
+                <a href="mailto:rk.codespace@gmail.com" class="contact-link">
+                    <span>01 / EMAIL</span>
+                    <strong>rk.codespace@gmail.com</strong>
+                    <b>↗</b>
                 </a>
-
-                <a class="contact-link" href="https://github.com/rkcodespace-byte" target="_blank" rel="noopener noreferrer">
-                    <span class="contact-icon">GH</span>
-                    <span><small>GITHUB</small>rkcodespace-byte</span><b>↗</b>
+                <a href="https://github.com/rkcodespace-byte" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <span>02 / GITHUB</span>
+                    <strong>rkcodespace-byte</strong>
+                    <b>↗</b>
                 </a>
-
-                <a class="contact-link" href="https://www.linkedin.com/in/rkcodespace/" target="_blank" rel="noopener noreferrer">
-                    <span class="contact-icon">in</span>
-                    <span><small>LINKEDIN</small>rkcodespace</span><b>↗</b>
+                <a href="https://www.linkedin.com/in/rkcodespace/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <span>03 / LINKEDIN</span>
+                    <strong>rkcodespace</strong>
+                    <b>↗</b>
                 </a>
             </div>
 
-            <form class="contact-form glass-card reveal" id="contactForm">
+            <form class="contact-form reveal" id="contactForm">
                 <div class="form-heading">
-                    <h3>Send me a message</h3>
-                    <span>I'll get back to you.</span>
+                    <h3>Send a message.</h3>
+                    <span>ALL FIELDS REQUIRED</span>
                 </div>
 
                 <div class="form-row">
-                    <label>Your name
-                        <input type="text" name="name" placeholder="Enter your name" required minlength="2" maxlength="80">
+                    <label for="contactName">YOUR NAME
+                        <input id="contactName" type="text" name="name" placeholder="Enter your name" required minlength="2" maxlength="80">
                     </label>
-                    <label>Email address
-                        <input type="email" name="email" placeholder="you@example.com" required maxlength="254">
+                    <label for="contactEmail">EMAIL ADDRESS
+                        <input id="contactEmail" type="email" name="email" placeholder="you@example.com" required maxlength="254">
                     </label>
                 </div>
 
-                <label>Subject
-                    <input type="text" name="subject" placeholder="What is this about?" required minlength="3" maxlength="120">
+                <label for="contactSubject">SUBJECT
+                    <input id="contactSubject" type="text" name="subject" placeholder="What is this about?" required minlength="3" maxlength="120">
                 </label>
 
-                <label>Message
-                    <textarea name="message" rows="5" placeholder="Tell me a little about it..." required minlength="10" maxlength="3000"></textarea>
+                <label for="contactMessage">MESSAGE
+                    <textarea id="contactMessage" name="message" rows="5" placeholder="Tell me a little about it..." required minlength="10" maxlength="3000"></textarea>
                 </label>
 
                 <div class="honeypot" aria-hidden="true">
                     <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                 </div>
 
-                <button type="submit" class="button button-primary submit-button">Send Message ↗</button>
+                <button type="submit" class="button button-primary submit-button">
+                    SEND MESSAGE <span>↗</span>
+                </button>
                 <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </form>
         </div>
@@ -534,11 +684,17 @@
 </main>
 
 <footer class="footer">
-    <div class="container footer-inner">
-        <a class="logo" href="#home">RK<span>.</span><small>CODESPACE</small></a>
-        <p>Designed with curiosity. Built with code.</p>
-        <span>© <span id="currentYear"></span> Ramkumar. All rights reserved.</span>
-        <a class="back-top" href="#home" aria-label="Back to top">↑</a>
+    <div class="container footer-top">
+        <a class="brand" href="#home">
+            <span class="brand-mark">RK</span>
+            <span class="brand-name">RK<span>.</span>CODESPACE</span>
+        </a>
+        <p>DESIGNED WITH CURIOSITY. BUILT WITH CODE.</p>
+        <a href="#home" class="back-top">BACK TO TOP ↑</a>
+    </div>
+    <div class="container footer-bottom">
+        <span>© <span id="currentYear"></span> RAMKUMAR. ALL RIGHTS RESERVED.</span>
+        <span>PYTHON BACKEND DEVELOPER / INDIA</span>
     </div>
 </footer>
 
